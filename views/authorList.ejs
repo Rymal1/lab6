@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head.ejs') %>
+<body>
+   <%- include('partials/header.ejs') %>
+
+   <main class="container">
+      <div class="box">
+         <h2>Update/Delete Authors</h2>
+         <p class="small"><%= authors.length %> authors in the database</p>
+
+         <table class="table table-dark table-hover align-middle">
+            <thead>
+               <tr>
+                  <th>Name</th>
+                  <th class="d-none d-md-table-cell">Profession</th>
+                  <th class="d-none d-md-table-cell">Country</th>
+                  <th></th>
+               </tr>
+            </thead>
+            <tbody>
+               <% for (let author of authors) { %>
+                  <tr>
+                     <td><%= author.firstName %> <%= author.lastName %></td>
+                     <td class="d-none d-md-table-cell"><%= author.profession %></td>
+                     <td class="d-none d-md-table-cell"><%= author.country %></td>
+                     <td class="text-end">
+                        <a href="/author/edit?authorId=<%= author.authorId %>" class="btn btn-sm btn-warning">Update</a>
+                        <a href="/author/delete?authorId=<%= author.authorId %>" class="btn btn-sm btn-danger deleteLink" data-name="<%= author.firstName %> <%= author.lastName %> and all of their quotes">Delete</a>
+                     </td>
+                  </tr>
+               <% } %>
+            </tbody>
+         </table>
+      </div>
+   </main>
+
+   <%- include('partials/footer.ejs') %>
+</body>
+</html>

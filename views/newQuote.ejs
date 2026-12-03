@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head.ejs') %>
+<body>
+   <%- include('partials/header.ejs') %>
+
+   <main class="container">
+      <div class="box">
+         <h2>Adding a new Quote</h2>
+
+         <% if (typeof message != "undefined") { %>
+            <h3 class="message"><%= message %></h3>
+         <% } %>
+
+         <form method="POST" action="/quote/new" class="row g-3">
+            <div class="col-12">
+               <label for="quote" class="form-label">Quote</label>
+               <textarea id="quote" name="quote" class="form-control" rows="3" maxlength="200" required></textarea>
+            </div>
+            <div class="col-md-6">
+               <label for="authorId" class="form-label">Author</label>
+               <select id="authorId" name="authorId" class="form-select" required>
+                  <option value="">Select an author</option>
+                  <% for (let author of authors) { %>
+                     <option value="<%= author.authorId %>"><%= author.firstName %> <%= author.lastName %></option>
+                  <% } %>
+               </select>
+            </div>
+            <div class="col-md-3">
+               <label for="category" class="form-label">Category</label>
+               <input type="text" id="category" name="category" class="form-control" maxlength="50" required>
+            </div>
+            <div class="col-md-3">
+               <label for="likes" class="form-label">Likes</label>
+               <input type="number" id="likes" name="likes" class="form-control" min="0" value="0" required>
+            </div>
+            <div class="col-12">
+               <button class="btn btn-warning">Add Quote</button>
+            </div>
+         </form>
+      </div>
+   </main>
+
+   <%- include('partials/footer.ejs') %>
+</body>
+</html>

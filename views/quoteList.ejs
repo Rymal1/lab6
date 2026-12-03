@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head.ejs') %>
+<body>
+   <%- include('partials/header.ejs') %>
+
+   <main class="container">
+      <div class="box">
+         <h2>Update/Delete Quotes</h2>
+         <p class="small"><%= quotes.length %> quotes in the database</p>
+
+         <table class="table table-dark table-hover align-middle">
+            <thead>
+               <tr>
+                  <th>Quote</th>
+                  <th>Author</th>
+                  <th class="d-none d-md-table-cell">Category</th>
+                  <th class="d-none d-md-table-cell">Likes</th>
+                  <th></th>
+               </tr>
+            </thead>
+            <tbody>
+               <% for (let q of quotes) { %>
+                  <tr>
+                     <td class="quote">&ldquo;<%= q.quote.trim() %>&rdquo;</td>
+                     <td><%= q.firstName %> <%= q.lastName %></td>
+                     <td class="d-none d-md-table-cell"><%= q.category %></td>
+                     <td class="d-none d-md-table-cell"><%= q.likes %></td>
+                     <td class="text-end text-nowrap">
+                        <a href="/quote/edit?quoteId=<%= q.quoteId %>" class="btn btn-sm btn-warning">Update</a>
+                        <a href="/quote/delete?quoteId=<%= q.quoteId %>" class="btn btn-sm btn-danger deleteLink" data-name="this quote">Delete</a>
+                     </td>
+                  </tr>
+               <% } %>
+            </tbody>
+         </table>
+      </div>
+   </main>
+
+   <%- include('partials/footer.ejs') %>
+</body>
+</html>

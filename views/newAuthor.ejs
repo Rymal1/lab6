@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head.ejs') %>
+<body>
+   <%- include('partials/header.ejs') %>
+
+   <main class="container">
+      <div class="box">
+         <h2>Adding a new Author</h2>
+
+         <% if (typeof message != "undefined") { %>
+            <h3 class="message"><%= message %></h3>
+         <% } %>
+
+         <form method="POST" action="/author/new" class="row g-3">
+            <div class="col-md-6">
+               <label for="fName" class="form-label">First Name</label>
+               <input type="text" id="fName" name="fName" class="form-control" maxlength="25" required>
+            </div>
+            <div class="col-md-6">
+               <label for="lName" class="form-label">Last Name</label>
+               <input type="text" id="lName" name="lName" class="form-control" maxlength="25" required>
+            </div>
+            <div class="col-md-6">
+               <label for="dob" class="form-label">Date of Birth</label>
+               <input type="date" id="dob" name="dob" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+               <label for="dod" class="form-label">Date of Death <span class="small">(leave empty if still living)</span></label>
+               <input type="date" id="dod" name="dod" class="form-control">
+            </div>
+            <div class="col-md-6">
+               <label class="form-label">Sex</label><br>
+               <input type="radio" id="male" name="sex" value="M" class="form-check-input" required>
+               <label for="male">Male</label>
+               <input type="radio" id="female" name="sex" value="F" class="form-check-input ms-3">
+               <label for="female">Female</label>
+            </div>
+            <div class="col-md-6">
+               <label for="profession" class="form-label">Profession</label>
+               <input type="text" id="profession" name="profession" class="form-control" maxlength="50" required>
+            </div>
+            <div class="col-md-6">
+               <label for="country" class="form-label">Country</label>
+               <input type="text" id="country" name="country" class="form-control" maxlength="25" required>
+            </div>
+            <div class="col-md-6">
+               <label for="portrait" class="form-label">Portrait (image URL)</label>
+               <input type="url" id="portrait" name="portrait" class="form-control" maxlength="200" required>
+            </div>
+            <div class="col-12">
+               <label for="biography" class="form-label">Biography</label>
+               <textarea id="biography" name="biography" class="form-control" rows="4" maxlength="500" required></textarea>
+            </div>
+            <div class="col-12">
+               <button class="btn btn-warning">Add Author</button>
+            </div>
+         </form>
+      </div>
+   </main>
+
+   <%- include('partials/footer.ejs') %>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head.ejs') %>
+<body>
+   <%- include('partials/header.ejs') %>
+
+   <main class="container">
+      <div class="box home">
+         <h2>Admin Section</h2>
+         <p>Add, update or delete the authors and quotes in the database.</p>
+
+         <div class="home-buttons">
+            <form action="/author/new">
+               <button class="btn btn-warning">Add Authors</button>
+            </form>
+            <form action="/quote/new">
+               <button class="btn btn-warning">Add Quotes</button>
+            </form>
+            <form action="/authors">
+               <button class="btn btn-outline-light">List Authors</button>
+            </form>
+            <form action="/quotes">
+               <button class="btn btn-outline-light">List Quotes</button>
+            </form>
+         </div>
+      </div>
+   </main>
+
+   <%- include('partials/footer.ejs') %>
+</body>
+</html>
