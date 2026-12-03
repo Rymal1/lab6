@@ -29,7 +29,15 @@
             </div>
             <div class="col-md-3">
                <label for="category" class="form-label">Category</label>
-               <input type="text" id="category" name="category" class="form-control" maxlength="50" value="<%= quoteInfo[0].category %>" required>
+               <select id="category" name="category" class="form-select" required>
+                  <% for (let row of categories) { %>
+                     <option value="<%= row.category %>"
+                     <% if (row.category == quoteInfo[0].category) { %>
+                        selected
+                     <% } %>
+                     ><%= row.category %></option>
+                  <% } %>
+               </select>
             </div>
             <div class="col-md-3">
                <label for="likes" class="form-label">Likes</label>

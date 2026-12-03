@@ -28,7 +28,12 @@
             </div>
             <div class="col-md-3">
                <label for="category" class="form-label">Category</label>
-               <input type="text" id="category" name="category" class="form-control" maxlength="50" required>
+               <select id="category" name="category" class="form-select" required>
+                  <option value="">Select a category</option>
+                  <% for (let row of categories) { %>
+                     <option value="<%= row.category %>"><%= row.category %></option>
+                  <% } %>
+               </select>
             </div>
             <div class="col-md-3">
                <label for="likes" class="form-label">Likes</label>

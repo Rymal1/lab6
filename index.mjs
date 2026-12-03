@@ -93,7 +93,7 @@ app.get('/author/delete', async (req, res) => {
 
 // ===== Quotes =====
 
-// the quote forms need the authors for the dropdown
+// the quote forms need the authors and categories for the dropdowns
 async function getAuthors() {
    let sql = `SELECT authorId, firstName, lastName
               FROM q_authors
@@ -102,9 +102,18 @@ async function getAuthors() {
    return rows;
 }
 
+async function getCategories() {
+   let sql = `SELECT DISTINCT category
+              FROM q_quotes
+              ORDER BY category`;
+   const [rows] = await pool.query(sql);
+   return rows;
+}
+
 app.get('/quote/new', async (req, res) => {
    let authors = await getAuthors();
-   res.render('newQuote', { authors });
+   let categories = await getCategories();
+   res.render('newQuote', { authors, categories });
 });
 
 app.post('/quote/new', async (req, res) => {
@@ -115,7 +124,8 @@ app.post('/quote/new', async (req, res) => {
    await pool.query(sql, params);
 
    let authors = await getAuthors();
-   res.render('newQuote', { authors, message: "Quote added!" });
+   let categories = await getCategories();
+   res.render('newQuote', { authors, categories, message: "Quote added!" });
 });
 
 app.get('/quotes', async (req, res) => {
@@ -138,7 +148,8 @@ app.get('/quote/edit', async (req, res) => {
       return res.redirect('/quotes');
    }
    let authors = await getAuthors();
-   res.render('editQuote', { quoteInfo: rows, authors });
+   let categories = await getCategories();
+   res.render('editQuote', { quoteInfo: rows, authors, categories });
 });
 
 app.post('/quote/edit', async (req, res) => {
